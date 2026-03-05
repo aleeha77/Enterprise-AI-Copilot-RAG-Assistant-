@@ -1,0 +1,35 @@
+# Enterprise AI Security Copilot - Dependencies
+# Core dependencies are lightweight (~100MB total)
+# NO COMPILATION REQUIRED - all pure Python or pre-built wheels
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# Database
+sqlalchemy>=2.0.25
+pydantic[email]>=2.5.3
+pydantic-settings>=2.1.0
+
+# Authentication
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+
+# Document Processing (PURE PYTHON - no Visual Studio needed!)
+pypdf>=3.17.0
+python-docx>=1.1.0
+
+# Optional: Real embeddings (sentence-transformers)
+# Uncomment if you want real embeddings (~400MB)
+# sentence-transformers==2.2.2
+
+# Optional: FAISS for production vector search
+# faiss-cpu==1.7.4
+
+# Optional: OpenAI integration
+# openai==1.6.1
+
+# Development
+pytest>=7.4.4
+httpx>=0.26.0

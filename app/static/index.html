@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Security Copilot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e4e4e4;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #3a3a5a;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00d9ff, #0077ff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .role-admin { background: #ff6b6b; }
+        .role-it { background: #4ecdc4; }
+        .role-employee { background: #45b7d1; }
+        
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        
+        .login-box {
+            background: #1e1e3f;
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #3a3a5a;
+            border-radius: 10px;
+            background: #2a2a4a;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #00d9ff;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #0077ff);
+            color: #fff;
+            width: 100%;
+        }
+        
+        .btn-secondary {
+            background: #3a3a5a;
+            color: #fff;
+        }
+        
+        .btn-danger {
+            background: #ff6b6b;
+            color: #fff;
+        }
+        
+        /* Main App */
+        .app-screen {
+            display: none;
+        }
+        
+        .app-screen.active {
+            display: block;
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: #2a2a4a;
+            border: none;
+            border-radius: 10px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover {
+            background: #3a3a5a;
+            color: #fff;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #00d9ff, #0077ff);
+            color: #fff;
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Chat Section */
+        .chat-container {
+            background: #1e1e3f;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .message.user .message-avatar {
+            background: #45b7d1;
+        }
+        
+        .message.assistant .message-avatar {
+            background: linear-gradient(135deg, #00d9ff, #0077ff);
+        }
+        
+        .message-content {
+            background: #2a2a4a;
+            padding: 15px 20px;
+            border-radius: 15px;
+            max-width: 70%;
+        }
+        
+        .message.user .message-content {
+            background: #3a3a5a;
+        }
+        
+        .message-sources {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #3a3a5a;
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .source-tag {
+            display: inline-block;
+            background: #2a2a4a;
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin: 3px;
+            font-size: 0.8rem;
+        }
+        
+        .chat-input-area {
+            padding: 20px;
+            background: #2a2a4a;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input-area input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #1e1e3f;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .chat-input-area input:focus {
+            outline: none;
+        }
+        
+        /* Cards */
+        .card {
+            background: #1e1e3f;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-public { background: #4ecdc4; }
+        .badge-internal { background: #45b7d1; }
+        .badge-confidential { background: #f9ca24; color: #000; }
+        .badge-restricted { background: #ff6b6b; }
+        
+        .badge-low { background: #4ecdc4; }
+        .badge-medium { background: #f9ca24; color: #000; }
+        .badge-high { background: #ff9f43; }
+        .badge-critical { background: #ff6b6b; }
+        
+        .badge-pending { background: #aaa; }
+        .badge-in_review { background: #45b7d1; }
+        .badge-approved { background: #4ecdc4; }
+        .badge-rejected { background: #ff6b6b; }
+        
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #3a3a5a;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area:hover {
+            border-color: #00d9ff;
+        }
+        
+        .upload-area input {
+            display: none;
+        }
+        
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #1e1e3f;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        
+        .stat-label {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #3a3a5a;
+            border-top-color: #00d9ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Confidence bar */
+        .confidence-bar {
+            height: 5px;
+            background: #3a3a5a;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #f9ca24, #4ecdc4);
+            transition: width 0.5s;
+        }
+        
+        /* Risk score */
+        .risk-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .risk-meter {
+            width: 60px;
+            height: 8px;
+            background: #3a3a5a;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .risk-fill {
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .risk-low { background: #4ecdc4; }
+        .risk-medium { background: #f9ca24; }
+        .risk-high { background: #ff6b6b; }
+        
+        /* Demo users */
+        .demo-users {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2a2a4a;
+            border-radius: 10px;
+        }
+        
+        .demo-users h4 {
+            margin-bottom: 10px;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .demo-user-btn {
+            padding: 8px 15px;
+            margin: 5px;
+            background: #3a3a5a;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        
+        .demo-user-btn:hover {
+            background: #4a4a6a;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-box">
+                <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                    <div class="logo-icon">🔐</div>
+                    <h1>AI Copilot</h1>
+                </div>
+                <h2>Sign In</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" required placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+                <div class="demo-users">
+                    <h4>Demo Accounts (click to fill):</h4>
+                    <button class="demo-user-btn" onclick="fillLogin('admin', 'admin123')">👑 Admin</button>
+                    <button class="demo-user-btn" onclick="fillLogin('itsupport', 'itsupport123')">🔧 IT</button>
+                    <button class="demo-user-btn" onclick="fillLogin('employee', 'employee123')">👤 Employee</button>
+                </div>
+                <p id="loginError" style="color: #ff6b6b; text-align: center; margin-top: 15px;"></p>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="appScreen" class="app-screen">
+            <header>
+                <div class="logo">
+                    <div class="logo-icon">🔐</div>
+                    <h1>Enterprise AI Security Copilot</h1>
+                </div>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <span id="userRole" class="user-badge"></span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('chat')">💬 AI Chat</button>
+                <button class="nav-tab" onclick="showTab('documents')">📄 Documents</button>
+                <button class="nav-tab" onclick="showTab('workflows')">⚡ Workflows</button>
+                <button class="nav-tab" onclick="showTab('dashboard')">📊 Dashboard</button>
+            </nav>
+
+            <!-- Chat Tab -->
+            <div id="chatTab" class="tab-content active">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-avatar">AI</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your Enterprise AI Assistant. Ask me anything about company policies, procedures, or documents you have access to.</p>
+                                <p style="margin-top: 10px; color: #888; font-size: 0.9rem;">
+                                    Try asking: "What is the remote work policy?" or "Tell me about security compliance"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask a question about company documents..." onkeypress="handleChatKeypress(event)">
+                        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documentsTab" class="tab-content">
+                <h2 style="margin-bottom: 20px;">📄 Document Management</h2>
+                
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.md" onchange="uploadDocument()">
+                    <p style="font-size: 1.2rem; margin-bottom: 10px;">📁 Click to upload a document</p>
+                    <p style="color: #888;">Supports PDF, TXT, DOCX, Markdown</p>
+                </div>
+                
+                <div id="uploadStatus" style="margin-bottom: 20px;"></div>
+                
+                <h3 style="margin-bottom: 15px;">Your Documents</h3>
+                <div id="documentsList" class="grid"></div>
+            </div>
+
+            <!-- Workflows Tab -->
+            <div id="workflowsTab" class="tab-content">
+                <h2 style="margin-bottom: 20px;">⚡ Workflow Requests</h2>
+                
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 15px;">Submit New Request</h3>
+                    <form id="workflowForm">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="wfTitle" required placeholder="e.g., Request access to HR documents">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="wfDescription" rows="3" required placeholder="Describe what you need and why..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="wfType">
+                                <option value="access_request">Access Request</option>
+                                <option value="document_review">Document Review</option>
+                                <option value="compliance_check">Compliance Check</option>
+                                <option value="it_support">IT Support</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: auto;">Submit Request</button>
+                    </form>
+                </div>
+                
+                <h3 style="margin-bottom: 15px;">Recent Requests</h3>
+                <div id="workflowsList"></div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content">
+                <h2 style="margin-bottom: 20px;">📊 Dashboard</h2>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats will be loaded here -->
+                </div>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">System Status</h3>
+                        <div id="systemStatus"></div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Your Access Level</h3>
+                        <div id="accessInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/v1';
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (authToken && currentUser) {
+                showApp();
+            }
+        });
+
+        // Fill login for demo users
+        function fillLogin(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const formData = new FormData();
+                formData.append('username', username);
+                formData.append('password', password);
+                
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) throw new Error('Invalid credentials');
+                
+                const data = await response.json();
+                authToken = data.access_token;
+                currentUser = data.user;
+                
+                localStorage.setItem('authToken', authToken);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                showApp();
+            } catch (error) {
+                document.getElementById('loginError').textContent = 'Invalid username or password';
+            }
+        });
+
+        // Logout
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('appScreen').classList.remove('active');
+        }
+
+        // Show main app
+        function showApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appScreen').classList.add('active');
+            document.getElementById('userName').textContent = currentUser.username;
+            document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+            document.getElementById('userRole').className = `user-badge role-${currentUser.role}`;
+            
+            loadDocuments();
+            loadWorkflows();
+            loadDashboard();
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+        }
+
+        // API helper
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const options = {
+                method,
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
+                }
+            };
+            if (body) options.body = JSON.stringify(body);
+            
+            const response = await fetch(`${API_BASE}${endpoint}`, options);
+            if (!response.ok) throw new Error(`API error: ${response.status}`);
+            return response.json();
+        }
+
+        // Chat functionality
+        function handleChatKeypress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Show loading
+            const loadingId = addChatMessage('<div class="loading"></div>', 'assistant', true);
+            
+            try {
+                const response = await apiCall('/chat/query', 'POST', { message });
+                
+                // Remove loading and add response
+                document.getElementById(loadingId).remove();
+                
+                let content = `<p>${response.answer.replace(/\n/g, '<br>')}</p>`;
+                
+                if (response.sources && response.sources.length > 0) {
+                    content += `<div class="message-sources">
+                        <strong>Sources:</strong><br>
+                        ${response.sources.map(s => `<span class="source-tag">${s.document_title}</span>`).join('')}
+                        <div class="confidence-bar"><div class="confidence-fill" style="width: ${response.confidence * 100}%"></div></div>
+                        <small>Confidence: ${(response.confidence * 100).toFixed(0)}%</small>
+                    </div>`;
+                }
+                
+                addChatMessage(content, 'assistant', true);
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                addChatMessage('Sorry, I encountered an error. Please try again.', 'assistant');
+            }
+        }
+
+        function addChatMessage(content, type, isHtml = false) {
+            const id = 'msg-' + Date.now();
+            const messages = document.getElementById('chatMessages');
+            const avatar = type === 'user' ? currentUser.username[0].toUpperCase() : 'AI';
+            
+            const messageHtml = `
+                <div class="message ${type}" id="${id}">
+                    <div class="message-avatar">${avatar}</div>
+                    <div class="message-content">${isHtml ? content : `<p>${content}</p>`}</div>
+                </div>
+            `;
+            
+            messages.insertAdjacentHTML('beforeend', messageHtml);
+            messages.scrollTop = messages.scrollHeight;
+            return id;
+        }
+
+        // Documents
+        async function loadDocuments() {
+            try {
+                const documents = await apiCall('/documents/');
+                const container = document.getElementById('documentsList');
+                
+                if (documents.length === 0) {
+                    container.innerHTML = '<p style="color: #888;">No documents yet. Upload one to get started!</p>';
+                    return;
+                }
+                
+                container.innerHTML = documents.map(doc => `
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">${doc.title}</span>
+                            <span class="badge badge-${doc.classification}">${doc.classification}</span>
+                        </div>
+                        <p style="color: #888; font-size: 0.85rem;">${doc.document_type} • ${formatSize(doc.file_size)}</p>
+                        ${doc.description ? `<p style="margin-top: 10px; font-size: 0.9rem;">${doc.description}</p>` : ''}
+                        <p style="margin-top: 10px; font-size: 0.8rem; color: #666;">
+                            ${doc.chunk_count} chunks indexed • ${doc.is_processed}
+                        </p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading documents:', error);
+            }
+        }
+
+        async function uploadDocument() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (!file) return;
+            
+            const status = document.getElementById('uploadStatus');
+            status.innerHTML = '<div class="loading"></div> Uploading and processing...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('title', file.name.replace(/\.[^/.]+$/, ''));
+                formData.append('classification', 'internal');
+                formData.append('document_type', 'general');
+                
+                const response = await fetch(`${API_BASE}/documents/upload`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${authToken}` },
+                    body: formData
+                });
+                
+                if (!response.ok) throw new Error('Upload failed');
+                
+                status.innerHTML = '<span style="color: #4ecdc4;">✓ Document uploaded and indexed successfully!</span>';
+                fileInput.value = '';
+                loadDocuments();
+                
+                setTimeout(() => { status.innerHTML = ''; }, 3000);
+            } catch (error) {
+                status.innerHTML = '<span style="color: #ff6b6b;">✗ Upload failed. Please try again.</span>';
+            }
+        }
+
+        // Workflows
+        async function loadWorkflows() {
+            try {
+                const workflows = await apiCall('/workflows/requests');
+                const container = document.getElementById('workflowsList');
+                
+                if (workflows.length === 0) {
+                    container.innerHTML = '<p style="color: #888;">No workflow requests yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = workflows.map(wf => `
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">${wf.title}</span>
+                            <span class="badge badge-${wf.status}">${wf.status.replace('_', ' ')}</span>
+                        </div>
+                        <p style="color: #888; font-size: 0.9rem; margin-bottom: 10px;">${wf.description}</p>
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.85rem;">
+                            ${wf.ai_urgency ? `<span>Urgency: <span class="badge badge-${wf.ai_urgency}">${wf.ai_urgency}</span></span>` : ''}
+                            ${wf.risk_score !== undefined ? `
+                                <span class="risk-score">
+                                    Risk: ${wf.risk_score}/100
+                                    <span class="risk-meter">
+                                        <span class="risk-fill ${wf.risk_score < 30 ? 'risk-low' : wf.risk_score < 70 ? 'risk-medium' : 'risk-high'}" 
+                                              style="width: ${wf.risk_score}%"></span>
+                                    </span>
+                                </span>
+                            ` : ''}
+                            ${wf.assigned_department ? `<span>Routed to: ${wf.assigned_department}</span>` : ''}
+                        </div>
+                        ${wf.ai_recommendation ? `<p style="margin-top: 10px; padding: 10px; background: #2a2a4a; border-radius: 8px; font-size: 0.85rem;">💡 ${wf.ai_recommendation}</p>` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading workflows:', error);
+            }
+        }
+
+        document.getElementById('workflowForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            try {
+                await apiCall('/workflows/requests', 'POST', {
+                    title: document.getElementById('wfTitle').value,
+                    description: document.getElementById('wfDescription').value,
+                    request_type: document.getElementById('wfType').value
+                });
+                
+                document.getElementById('wfTitle').value = '';
+                document.getElementById('wfDescription').value = '';
+                
+                loadWorkflows();
+            } catch (error) {
+                alert('Failed to submit request');
+            }
+        });
+
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                // System status
+                const health = await fetch('/health').then(r => r.json());
+                document.getElementById('systemStatus').innerHTML = `
+                    <p>✓ Status: <strong style="color: #4ecdc4;">${health.status}</strong></p>
+                    <p>✓ LLM Mode: <strong>${health.llm_mode}</strong></p>
+                    <p>✓ Version: <strong>${health.version}</strong></p>
+                `;
+                
+                // Access info
+                const accessLevels = {
+                    admin: ['Public', 'Internal', 'Confidential', 'Restricted'],
+                    it: ['Public', 'Internal', 'Confidential'],
+                    employee: ['Public', 'Internal']
+                };
+                
+                document.getElementById('accessInfo').innerHTML = `
+                    <p>Role: <strong>${currentUser.role}</strong></p>
+                    <p>Department: <strong>${currentUser.department}</strong></p>
+                    <p style="margin-top: 10px;">Document Access:</p>
+                    <p>${accessLevels[currentUser.role].map(l => `<span class="badge badge-${l.toLowerCase()}">${l}</span>`).join(' ')}</p>
+                `;
+                
+                // Try to load stats (admin/IT only)
+                try {
+                    const docStats = await apiCall('/documents/stats/overview');
+                    const wfStats = await apiCall('/workflows/dashboard/stats');
+                    
+                    document.getElementById('statsGrid').innerHTML = `
+                        <div class="stat-card">
+                            <div class="stat-value">${docStats.total_documents}</div>
+                            <div class="stat-label">Documents</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${docStats.total_chunks}</div>
+                            <div class="stat-label">Indexed Chunks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${wfStats.total_requests}</div>
+                            <div class="stat-label">Workflow Requests</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${wfStats.high_risk_requests}</div>
+                            <div class="stat-label">High Risk</div>
+                        </div>
+                    `;
+                } catch {
+                    document.getElementById('statsGrid').innerHTML = '<p style="color: #888;">Stats available for IT/Admin roles only</p>';
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Helpers
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+    </script>
+</body>
+</html>
